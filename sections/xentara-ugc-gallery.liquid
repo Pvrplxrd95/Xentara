@@ -1,0 +1,141 @@
+{% comment %}
+  XENTARA UGC Gallery Section
+  Add to: Online Store > Themes > Edit Code > Sections > Create new section
+  Name: xentara-ugc-gallery
+{% endcomment %}
+
+<style>
+  .xentara-ugc {
+    background-color: #12121f;
+    border: 2px solid #ff66aa;
+    border-radius: 16px;
+    padding: 50px 20px;
+    margin: 40px auto;
+    max-width: 1200px;
+  }
+  .xentara-ugc__heading {
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .xentara-ugc__heading h2 {
+    color: #ff66aa;
+    font-size: 24px;
+    font-weight: bold;
+    margin: 0;
+  }
+  .xentara-ugc__subheading {
+    text-align: center;
+    color: #aaaaaa;
+    font-size: 15px;
+    margin-bottom: 35px;
+  }
+  .xentara-ugc__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .xentara-ugc__item {
+    aspect-ratio: 1;
+    background-color: #0d0d1a;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #333355;
+    position: relative;
+    transition: transform 0.2s, border-color 0.2s;
+    cursor: pointer;
+  }
+  .xentara-ugc__item:hover {
+    transform: scale(1.03);
+    border-color: #ff66aa;
+  }
+  .xentara-ugc__item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.2s;
+  }
+  .xentara-ugc__item:hover img {
+    opacity: 0.85;
+  }
+  .xentara-ugc__label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(10, 10, 15, 0.95));
+    padding: 30px 10px 12px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+  @media (max-width: 749px) {
+    .xentara-ugc__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .xentara-ugc__heading h2 {
+      font-size: 20px;
+    }
+  }
+</style>
+
+<div class="xentara-ugc">
+  <div class="xentara-ugc__heading">
+    <h2>#XENTARASETUP</h2>
+  </div>
+  <div class="xentara-ugc__subheading">Real battlestations from the community + our team</div>
+
+  <div class="xentara-ugc__grid">
+    {% for block in section.blocks %}
+      <div class="xentara-ugc__item" {{ block.shopify_attributes }}>
+        {% if block.settings.image != blank %}
+          <img src="{{ block.settings.image | image_url: width: 600 }}" alt="{{ block.settings.label }}" loading="lazy" width="300" height="300">
+        {% endif %}
+        <div class="xentara-ugc__label">{{ block.settings.label }}</div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "XENTARA UGC Gallery",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 8,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "UGC Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Setup Photo"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Avatar 1"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "XENTARA UGC Gallery",
+      "blocks": [
+        { "type": "image" },
+        { "type": "image" },
+        { "type": "image" },
+        { "type": "image" }
+      ]
+    }
+  ]
+}
+{% endschema %}

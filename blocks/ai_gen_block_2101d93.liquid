@@ -1,0 +1,658 @@
+{% doc %}
+  @prompt
+    Create a hero section that matches this mockup layout: dark background, large hero image of a gaming battlestation setup on the left side taking up about 60% of the width, bold headline text on the right side with "UPGRADE YOUR" in white and "BATTLESTATION" in large cyan/teal color below it, a short description paragraph in light gray text, two CTA buttons side by side (one filled cyan "Shop Setup Kits" and one outlined "View All"), and a floating testimonial card on the left overlapping the image with a circular avatar photo, a name "THE SETUP CREATOR" in white bold caps, and an italic quote in cyan text. The overall style is dark gaming aesthetic with cyan accent colors.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-gaming-hero-{{ ai_gen_id }} {
+    display: block;
+    width: 100%;
+    background-color: {{ block.settings.background_color }};
+    padding: {{ block.settings.section_padding }}px 0;
+  }
+
+  .ai-gaming-hero__container-{{ ai_gen_id }} {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .ai-gaming-hero__content-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: 60% 40%;
+    gap: 40px;
+    align-items: center;
+    position: relative;
+  }
+
+  .ai-gaming-hero__image-wrapper-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 500px;
+  }
+
+  .ai-gaming-hero__image-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: {{ block.settings.image_border_radius }}px;
+  }
+
+  .ai-gaming-hero__image-placeholder-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    min-height: 500px;
+    background-color: #1a1a2e;
+    border-radius: {{ block.settings.image_border_radius }}px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .ai-gaming-hero__image-placeholder-{{ ai_gen_id }} svg {
+    width: 100%;
+    height: 100%;
+    max-width: 300px;
+    max-height: 300px;
+    opacity: 0.3;
+  }
+
+  .ai-gaming-hero__testimonial-{{ ai_gen_id }} {
+    position: absolute;
+    bottom: {{ block.settings.testimonial_position_bottom }}px;
+    left: {{ block.settings.testimonial_position_left }}px;
+    background-color: {{ block.settings.testimonial_bg_color }};
+    padding: 20px 24px;
+    border-radius: {{ block.settings.testimonial_border_radius }}px;
+    max-width: 320px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    z-index: 2;
+  }
+
+  .ai-gaming-hero__testimonial-header-{{ ai_gen_id }} {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .ai-gaming-hero__avatar-{{ ai_gen_id }} {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid {{ block.settings.accent_color }};
+  }
+
+  .ai-gaming-hero__avatar-placeholder-{{ ai_gen_id }} {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #2a2a3e;
+    border: 2px solid {{ block.settings.accent_color }};
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-gaming-hero__avatar-placeholder-{{ ai_gen_id }} svg {
+    width: 24px;
+    height: 24px;
+    opacity: 0.5;
+  }
+
+  .ai-gaming-hero__testimonial-name-{{ ai_gen_id }} {
+    font-size: 12px;
+    font-weight: 700;
+    color: {{ block.settings.testimonial_name_color }};
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0;
+  }
+
+  .ai-gaming-hero__testimonial-quote-{{ ai_gen_id }} {
+    font-size: 14px;
+    font-style: italic;
+    color: {{ block.settings.accent_color }};
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .ai-gaming-hero__text-content-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .ai-gaming-hero__heading-wrapper-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ai-gaming-hero__heading-top-{{ ai_gen_id }} {
+    font-size: {{ block.settings.heading_top_size }}px;
+    font-weight: 700;
+    color: {{ block.settings.heading_top_color }};
+    margin: 0;
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .ai-gaming-hero__heading-bottom-{{ ai_gen_id }} {
+    font-size: {{ block.settings.heading_bottom_size }}px;
+    font-weight: 900;
+    color: {{ block.settings.accent_color }};
+    margin: 0;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .ai-gaming-hero__description-{{ ai_gen_id }} {
+    font-size: {{ block.settings.description_size }}px;
+    color: {{ block.settings.description_color }};
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .ai-gaming-hero__buttons-{{ ai_gen_id }} {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .ai-gaming-hero__button-{{ ai_gen_id }} {
+    padding: 14px 28px;
+    font-size: {{ block.settings.button_font_size }}px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: {{ block.settings.button_border_radius }}px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    display: inline-block;
+    text-align: center;
+  }
+
+  .ai-gaming-hero__button--primary-{{ ai_gen_id }} {
+    background-color: {{ block.settings.accent_color }};
+    color: {{ block.settings.button_primary_text_color }};
+    border: 2px solid {{ block.settings.accent_color }};
+  }
+
+  .ai-gaming-hero__button--primary-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.button_primary_hover_bg }};
+    border-color: {{ block.settings.button_primary_hover_bg }};
+  }
+
+  .ai-gaming-hero__button--secondary-{{ ai_gen_id }} {
+    background-color: transparent;
+    color: {{ block.settings.button_secondary_text_color }};
+    border: 2px solid {{ block.settings.button_secondary_border_color }};
+  }
+
+  .ai-gaming-hero__button--secondary-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.button_secondary_hover_bg }};
+    color: {{ block.settings.button_secondary_hover_text }};
+  }
+
+  @media screen and (max-width: 989px) {
+    .ai-gaming-hero__content-{{ ai_gen_id }} {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .ai-gaming-hero__image-wrapper-{{ ai_gen_id }} {
+      min-height: 400px;
+    }
+
+    .ai-gaming-hero__heading-top-{{ ai_gen_id }} {
+      font-size: {{ block.settings.heading_top_size | times: 0.7 }}px;
+    }
+
+    .ai-gaming-hero__heading-bottom-{{ ai_gen_id }} {
+      font-size: {{ block.settings.heading_bottom_size | times: 0.7 }}px;
+    }
+
+    .ai-gaming-hero__testimonial-{{ ai_gen_id }} {
+      position: static;
+      margin-top: -40px;
+      margin-left: 20px;
+      margin-right: 20px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-gaming-hero__buttons-{{ ai_gen_id }} {
+      flex-direction: column;
+    }
+
+    .ai-gaming-hero__button-{{ ai_gen_id }} {
+      width: 100%;
+    }
+
+    .ai-gaming-hero__image-wrapper-{{ ai_gen_id }} {
+      min-height: 300px;
+    }
+
+    .ai-gaming-hero__heading-top-{{ ai_gen_id }} {
+      font-size: {{ block.settings.heading_top_size | times: 0.5 }}px;
+    }
+
+    .ai-gaming-hero__heading-bottom-{{ ai_gen_id }} {
+      font-size: {{ block.settings.heading_bottom_size | times: 0.5 }}px;
+    }
+  }
+{% endstyle %}
+
+<gaming-hero-{{ ai_gen_id }} class="ai-gaming-hero-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-gaming-hero__container-{{ ai_gen_id }}">
+    <div class="ai-gaming-hero__content-{{ ai_gen_id }}">
+      <div class="ai-gaming-hero__image-wrapper-{{ ai_gen_id }}">
+        {% if block.settings.hero_image %}
+          <img
+            src="{{ block.settings.hero_image | image_url: width: 1200 }}"
+            alt="{{ block.settings.hero_image.alt | escape }}"
+            loading="lazy"
+            width="{{ block.settings.hero_image.width }}"
+            height="{{ block.settings.hero_image.height }}"
+            class="ai-gaming-hero__image-{{ ai_gen_id }}"
+          >
+        {% else %}
+          <div class="ai-gaming-hero__image-placeholder-{{ ai_gen_id }}">
+            {{ 'hero-apparel-1' | placeholder_svg_tag }}
+          </div>
+        {% endif %}
+
+        {% if block.settings.show_testimonial %}
+          <div class="ai-gaming-hero__testimonial-{{ ai_gen_id }}">
+            <div class="ai-gaming-hero__testimonial-header-{{ ai_gen_id }}">
+              {% if block.settings.testimonial_avatar %}
+                <img
+                  src="{{ block.settings.testimonial_avatar | image_url: width: 96 }}"
+                  alt="{{ block.settings.testimonial_name | escape }}"
+                  loading="lazy"
+                  width="48"
+                  height="48"
+                  class="ai-gaming-hero__avatar-{{ ai_gen_id }}"
+                >
+              {% else %}
+                <div class="ai-gaming-hero__avatar-placeholder-{{ ai_gen_id }}">
+                  {{ 'image' | placeholder_svg_tag }}
+                </div>
+              {% endif %}
+              <p class="ai-gaming-hero__testimonial-name-{{ ai_gen_id }}">{{ block.settings.testimonial_name }}</p>
+            </div>
+            <p class="ai-gaming-hero__testimonial-quote-{{ ai_gen_id }}">{{ block.settings.testimonial_quote }}</p>
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="ai-gaming-hero__text-content-{{ ai_gen_id }}">
+        <div class="ai-gaming-hero__heading-wrapper-{{ ai_gen_id }}">
+          {% if block.settings.heading_top != blank %}
+            <h2 class="ai-gaming-hero__heading-top-{{ ai_gen_id }}">{{ block.settings.heading_top }}</h2>
+          {% endif %}
+          {% if block.settings.heading_bottom != blank %}
+            <h1 class="ai-gaming-hero__heading-bottom-{{ ai_gen_id }}">{{ block.settings.heading_bottom }}</h1>
+          {% endif %}
+        </div>
+
+        {% if block.settings.description != blank %}
+          <div class="ai-gaming-hero__description-{{ ai_gen_id }}">
+            {{ block.settings.description }}
+          </div>
+        {% endif %}
+
+        <div class="ai-gaming-hero__buttons-{{ ai_gen_id }}">
+          {% if block.settings.button_primary_text != blank %}
+            <a
+              href="{{ block.settings.button_primary_link }}"
+              class="ai-gaming-hero__button-{{ ai_gen_id }} ai-gaming-hero__button--primary-{{ ai_gen_id }}"
+            >
+              {{ block.settings.button_primary_text }}
+            </a>
+          {% endif %}
+
+          {% if block.settings.button_secondary_text != blank %}
+            <a
+              href="{{ block.settings.button_secondary_link }}"
+              class="ai-gaming-hero__button-{{ ai_gen_id }} ai-gaming-hero__button--secondary-{{ ai_gen_id }}"
+            >
+              {{ block.settings.button_secondary_text }}
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</gaming-hero-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class GamingHero{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+      }
+
+      connectedCallback() {
+        this.initParallax();
+      }
+
+      initParallax() {
+        const testimonial = this.querySelector('.ai-gaming-hero__testimonial-{{ ai_gen_id }}');
+        if (!testimonial || window.innerWidth < 990) return;
+
+        let ticking = false;
+
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            window.requestAnimationFrame(() => {
+              const scrolled = window.pageYOffset;
+              const rate = scrolled * 0.3;
+              testimonial.style.transform = `translateY(${rate}px)`;
+              ticking = false;
+            });
+            ticking = true;
+          }
+        });
+      }
+    }
+
+    customElements.define('gaming-hero-{{ ai_gen_id }}', GamingHero{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Gaming hero",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "section_padding",
+      "label": "Section padding",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Hero image"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Image"
+    },
+    {
+      "type": "range",
+      "id": "image_border_radius",
+      "label": "Border radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading_top",
+      "label": "Top heading",
+      "default": "UPGRADE YOUR"
+    },
+    {
+      "type": "range",
+      "id": "heading_top_size",
+      "label": "Top heading size",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "color",
+      "id": "heading_top_color",
+      "label": "Top heading color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "heading_bottom",
+      "label": "Bottom heading",
+      "default": "BATTLESTATION"
+    },
+    {
+      "type": "range",
+      "id": "heading_bottom_size",
+      "label": "Bottom heading size",
+      "min": 24,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "header",
+      "content": "Description"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Transform your gaming space with our premium battlestation setups. Professional-grade equipment for serious gamers.</p>"
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "label": "Font size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Text color",
+      "default": "#b0b0b0"
+    },
+    {
+      "type": "header",
+      "content": "Primary button"
+    },
+    {
+      "type": "text",
+      "id": "button_primary_text",
+      "label": "Button text",
+      "default": "Shop Setup Kits"
+    },
+    {
+      "type": "url",
+      "id": "button_primary_link",
+      "label": "Button link"
+    },
+    {
+      "type": "color",
+      "id": "button_primary_text_color",
+      "label": "Text color",
+      "default": "#0a0a0f"
+    },
+    {
+      "type": "color",
+      "id": "button_primary_hover_bg",
+      "label": "Hover background",
+      "default": "#33ddff"
+    },
+    {
+      "type": "header",
+      "content": "Secondary button"
+    },
+    {
+      "type": "text",
+      "id": "button_secondary_text",
+      "label": "Button text",
+      "default": "View All"
+    },
+    {
+      "type": "url",
+      "id": "button_secondary_link",
+      "label": "Button link"
+    },
+    {
+      "type": "color",
+      "id": "button_secondary_text_color",
+      "label": "Text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_secondary_border_color",
+      "label": "Border color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_secondary_hover_bg",
+      "label": "Hover background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_secondary_hover_text",
+      "label": "Hover text color",
+      "default": "#0a0a0f"
+    },
+    {
+      "type": "header",
+      "content": "Button style"
+    },
+    {
+      "type": "range",
+      "id": "button_font_size",
+      "label": "Font size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "label": "Border radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "Testimonial"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_testimonial",
+      "label": "Show testimonial",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "testimonial_avatar",
+      "label": "Avatar image"
+    },
+    {
+      "type": "text",
+      "id": "testimonial_name",
+      "label": "Name",
+      "default": "THE SETUP CREATOR"
+    },
+    {
+      "type": "text",
+      "id": "testimonial_quote",
+      "label": "Quote",
+      "default": "This setup changed everything for my streaming career"
+    },
+    {
+      "type": "color",
+      "id": "testimonial_bg_color",
+      "label": "Background color",
+      "default": "#1a1a2e"
+    },
+    {
+      "type": "color",
+      "id": "testimonial_name_color",
+      "label": "Name color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "testimonial_border_radius",
+      "label": "Border radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "testimonial_position_bottom",
+      "label": "Position from bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "testimonial_position_left",
+      "label": "Position from left",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#0a0a0f"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#00d4ff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gaming hero"
+    }
+  ]
+}
+{% endschema %}

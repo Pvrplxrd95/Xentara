@@ -1,0 +1,204 @@
+{% comment %}
+  XENTARA Avatar Personas Section
+  Add to: Online Store > Themes > Edit Code > Sections > Create new section
+  Name: xentara-avatar-personas
+{% endcomment %}
+
+<style>
+  .xentara-personas {
+    background-color: #0a0a0f;
+    padding: 60px 20px;
+  }
+  .xentara-personas__heading {
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  .xentara-personas__heading h2 {
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0;
+  }
+  .xentara-personas__subheading {
+    text-align: center;
+    color: #888888;
+    font-size: 16px;
+    margin-bottom: 40px;
+  }
+  .xentara-personas__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .xentara-persona {
+    background-color: #12121f;
+    border-radius: 16px;
+    padding: 40px 30px;
+    text-align: center;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .xentara-persona:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(0, 240, 255, 0.08);
+  }
+  .xentara-persona--creator {
+    border: 2px solid #aa66ff;
+  }
+  .xentara-persona--builder {
+    border: 2px solid #ff66aa;
+  }
+  .xentara-persona__avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    background-color: #1a1a2e;
+    border: 3px solid;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .xentara-persona--creator .xentara-persona__avatar {
+    border-color: #aa66ff;
+  }
+  .xentara-persona--builder .xentara-persona__avatar {
+    border-color: #ff66aa;
+  }
+  .xentara-persona__avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .xentara-persona__name {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0 0 8px;
+  }
+  .xentara-persona__tags {
+    color: #aaaaaa;
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .xentara-persona__quote {
+    font-size: 16px;
+    font-style: italic;
+    margin: 0;
+  }
+  .xentara-persona--creator .xentara-persona__quote {
+    color: #aa66ff;
+  }
+  .xentara-persona--builder .xentara-persona__quote {
+    color: #ff66aa;
+  }
+  .xentara-persona__cta {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .xentara-persona__cta:hover {
+    opacity: 0.85;
+    transform: scale(1.02);
+  }
+  .xentara-persona--creator .xentara-persona__cta {
+    background-color: #aa66ff;
+    color: #ffffff;
+  }
+  .xentara-persona--builder .xentara-persona__cta {
+    background-color: #ff66aa;
+    color: #ffffff;
+  }
+  @media (max-width: 749px) {
+    .xentara-personas__grid {
+      grid-template-columns: 1fr;
+    }
+    .xentara-personas__heading h2 {
+      font-size: 22px;
+    }
+  }
+</style>
+
+<div class="xentara-personas">
+  <div class="xentara-personas__heading">
+    <h2>Pick Your Setup Persona</h2>
+  </div>
+  <div class="xentara-personas__subheading">Two creators. Two vibes. Same gear.</div>
+
+  <div class="xentara-personas__grid">
+    <div class="xentara-persona xentara-persona--creator">
+      <div class="xentara-persona__avatar">
+        {% if section.settings.avatar1_image != blank %}
+          <img src="{{ section.settings.avatar1_image | image_url: width: 200 }}" alt="The Setup Creator" loading="lazy" width="100" height="100">
+        {% else %}
+          <div style="color: #aa66ff; font-size: 12px; font-weight: bold;">AVATAR 1</div>
+        {% endif %}
+      </div>
+      <h3 class="xentara-persona__name">The Setup Creator</h3>
+      <p class="xentara-persona__tags">Gaming | Tech | Content Creation</p>
+      <p class="xentara-persona__quote">"Best upgrade I've added to my desk."</p>
+      {% if section.settings.avatar1_link != blank %}
+        <a href="{{ section.settings.avatar1_link }}" class="xentara-persona__cta">Shop Avatar 1's Picks</a>
+      {% endif %}
+    </div>
+
+    <div class="xentara-persona xentara-persona--builder">
+      <div class="xentara-persona__avatar">
+        {% if section.settings.avatar2_image != blank %}
+          <img src="{{ section.settings.avatar2_image | image_url: width: 200 }}" alt="The Aesthetic Builder" loading="lazy" width="100" height="100">
+        {% else %}
+          <div style="color: #ff66aa; font-size: 12px; font-weight: bold;">AVATAR 2</div>
+        {% endif %}
+      </div>
+      <h3 class="xentara-persona__name">The Aesthetic Builder</h3>
+      <p class="xentara-persona__tags">Study | Cozy | Productivity</p>
+      <p class="xentara-persona__quote">"Makes my room feel 10x better."</p>
+      {% if section.settings.avatar2_link != blank %}
+        <a href="{{ section.settings.avatar2_link }}" class="xentara-persona__cta">Shop Avatar 2's Picks</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "XENTARA Avatar Personas",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "avatar1_image",
+      "label": "Avatar 1 Image"
+    },
+    {
+      "type": "url",
+      "id": "avatar1_link",
+      "label": "Avatar 1 Collection Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "avatar2_image",
+      "label": "Avatar 2 Image"
+    },
+    {
+      "type": "url",
+      "id": "avatar2_link",
+      "label": "Avatar 2 Collection Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "XENTARA Avatar Personas"
+    }
+  ]
+}
+{% endschema %}
