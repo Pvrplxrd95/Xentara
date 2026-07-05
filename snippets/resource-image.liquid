@@ -44,17 +44,20 @@
     break
   endunless
 
-  # Determine image source based on content type
+  # Determine image source and alt text based on content type
   if content_type == 'articles'
     assign image_resource = image_source
+    assign image_alt = image_source.alt | default: article.title | default: ''
   elsif content_type == 'collections'
     assign collection = closest.collection
     assign image_resource = collection.image
     if image_resource == blank
       assign image_resource = collection.products.first.featured_image
     endif
+    assign image_alt = image_resource.alt | default: collection.title | default: ''
   else
     assign image_resource = image_source
+    assign image_alt = image_source.alt | default: ''
   endif
 
   # Calculate aspect ratio
@@ -150,7 +153,7 @@
     {{
       image_resource
       | image_url: width: 3840
-      | image_tag: widths: widths, class: 'resource-image__image', sizes: sizes, loading: loading
+      | image_tag: widths: widths, class: 'resource-image__image', sizes: sizes, loading: loading, alt: image_alt
     }}
   </div>
 {% else %}

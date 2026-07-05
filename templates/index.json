@@ -16,7 +16,7 @@
           "type": "text",
           "name": "t:names.heading",
           "settings": {
-            "text": "<p>Build your battlestation with premium setup gear, creator essentials, and fast-access lighting.</p>",
+            "text": "<h1>Your Battlestation. Upgraded.</h1><p>Premium ambient lighting & desk mats for gamers, streamers, and creators.</p>",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",
@@ -42,10 +42,10 @@
           "type": "button",
           "name": "t:names.button",
           "settings": {
-            "label": "Shop Battlestation Gear",
+            "label": "Shop Now →",
             "link": "shopify://collections/all",
             "open_in_new_tab": false,
-            "style_class": "button-secondary",
+            "style_class": "button-primary",
             "width": "fit-content",
             "custom_width": 100,
             "width_mobile": "fit-content",
@@ -58,7 +58,7 @@
         "text_YLPk4p",
         "button_H9gpTf"
       ],
-      "disabled": true,
+      "disabled": false,
       "name": "t:names.hero",
       "settings": {
         "media_type_1": "image",
@@ -91,6 +91,83 @@
         "padding-block-start": 100,
         "padding-block-end": 72
       }
+    },
+    "email_signup_1": {
+      "type": "email-signup",
+      "name": "Email Signup",
+      "settings": {
+        "width": "fill",
+        "max_width": "normal",
+        "alignment": "center",
+        "type_preset": "h3",
+        "font": "var(--font-body--family)",
+        "font_size": "1.25rem",
+        "line_height": "normal",
+        "letter_spacing": "normal",
+        "case": "none",
+        "wrap": "pretty",
+        "color": "var(--color-foreground-heading)",
+        "background": true,
+        "background_color": "#0A0A0F",
+        "corner_radius": 12,
+        "padding-block-start": 48,
+        "padding-block-end": 48,
+        "padding-inline-start": 24,
+        "padding-inline-end": 24
+      },
+      "blocks": {
+        "heading_1": {
+          "type": "_heading",
+          "settings": {
+            "text": "Get 10% off your first order",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "center",
+            "type_preset": "h3",
+            "font": "var(--font-body--family)",
+            "font_size": "1.25rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "color": "var(--color-foreground-heading)"
+          }
+        },
+        "text_1": {
+          "type": "_text",
+          "settings": {
+            "text": "<p style=\"text-align: center; margin-top: 8px; color: #A0A0B0;\">Join the XENTARA crew for exclusive drops and battlestation inspo.</p>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "center",
+            "type_preset": "rte",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "color": "var(--color-foreground)"
+          }
+        },
+        "email_signup_1": {
+          "type": "_email-signup-submit-button",
+          "settings": {
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "center",
+            "type_preset": "rte",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "color": "var(--color-foreground)"
+          }
+        }
+      },
+      "block_order": ["heading_1", "text_1", "email_signup_1"]
     },
     "1781170736ff275e5d": {
       "type": "_blocks",
@@ -366,9 +443,9 @@
       "name": "XENTARA Avatar Personas",
       "settings": {
         "avatar1_image": "shopify://shop_images/ChatGPT_Image_Jun_9_2026_11_07_10_AM.png",
-        "avatar1_link": "",
+        "avatar1_link": "shopify://collections/ambient-lighting",
         "avatar2_image": "shopify://shop_images/ChatGPT_Image_Jun_9_2026_11_00_59_AM.png",
-        "avatar2_link": ""
+        "avatar2_link": "shopify://collections/desk-mats"
       }
     },
     "xentara_video_reviews_xQpiQG": {
@@ -462,6 +539,7 @@
   },
   "order": [
     "hero_jVaWmY",
+    "email_signup_1",
     "1781170736ff275e5d",
     "product_list_fa6P9H",
     "xentara_avatar_personas_YxVGDm",

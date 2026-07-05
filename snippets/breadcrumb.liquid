@@ -1,0 +1,143 @@
+{%- doc -%}
+  Breadcrumb Navigation with JSON-LD Structured Data
+
+  Renders breadcrumb navigation for collection, product, blog, article, and page templates.
+  Includes JSON-LD BreadcrumbList structured data for SEO.
+
+  Usage:
+    {% render 'breadcrumb' %}
+{%- enddoc -%}
+
+{%- assign breadcrumb_parts = '' -%}
+{%- capture breadcrumb_jsonld -%}
+  [{"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ shop.url }}"}]
+{%- endcapture -%}
+
+<nav class="breadcrumb" role="navigation" aria-label="Breadcrumbs">
+  <ol class="breadcrumb__list">
+    <li class="breadcrumb__item">
+      <a href="{{ routes.root_url }}" class="breadcrumb__link">Home</a>
+      <span class="breadcrumb__separator" aria-hidden="true">/</span>
+    </li>
+
+    {%- if template contains 'product' -%}
+      {%- if collection -%}
+        <li class="breadcrumb__item">
+          <a href="{{ collection.url }}" class="breadcrumb__link">{{ collection.title }}</a>
+          <span class="breadcrumb__separator" aria-hidden="true">/</span>
+        </li>
+      {%- endif -%}
+      <li class="breadcrumb__item">
+        <span class="breadcrumb__current" aria-current="page">{{ product.title }}</span>
+      </li>
+
+    {%- elsif template contains 'collection' and collection.handle -%}
+      <li class="breadcrumb__item">
+        <span class="breadcrumb__current" aria-current="page">{{ collection.title }}</span>
+      </li>
+
+    {%- elsif template contains 'blog' -%}
+      <li class="breadcrumb__item">
+        <span class="breadcrumb__current" aria-current="page">{{ blog.title }}</span>
+      </li>
+
+    {%- elsif template contains 'article' -%}
+      <li class="breadcrumb__item">
+        <a href="{{ blog.url }}" class="breadcrumb__link">{{ blog.title }}</a>
+        <span class="breadcrumb__separator" aria-hidden="true">/</span>
+      </li>
+      <li class="breadcrumb__item">
+        <span class="breadcrumb__current" aria-current="page">{{ article.title }}</span>
+      </li>
+
+    {%- elsif template contains 'page' -%}
+      <li class="breadcrumb__item">
+        <span class="breadcrumb__current" aria-current="page">{{ page.title }}</span>
+      </li>
+
+    {%- elsif template == 'search' -%}
+      <li class="breadcrumb__item">
+        <span class="breadcrumb__current" aria-current="page">{{ 'general.search.title' | t }}</span>
+      </li>
+
+    {%- elsif template == 'cart' -%}
+      <li class="breadcrumb__item">
+        <span class="breadcrumb__current" aria-current="page">{{ 'cart.general.title' | t }}</span>
+      </li>
+    {%- endif -%}
+  </ol>
+</nav>
+
+{%- comment -%} Build JSON-LD structured data {%- endcomment -%}
+{%- capture jsonld_items -%}
+  {"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ shop.url }}{{ routes.root_url }}"}
+  {%- if template contains 'product' -%}
+    {%- if collection -%}
+    ,{"@type": "ListItem", "position": 2, "name": "{{ collection.title | escape }}", "item": "{{ shop.url }}{{ collection.url }}"}
+    ,{"@type": "ListItem", "position": 3, "name": "{{ product.title | escape }}", "item": "{{ shop.url }}{{ product.url }}"}
+    {%- else -%}
+    ,{"@type": "ListItem", "position": 2, "name": "{{ product.title | escape }}", "item": "{{ shop.url }}{{ product.url }}"}
+    {%- endif -%}
+  {%- elsif template contains 'collection' and collection.handle -%}
+    ,{"@type": "ListItem", "position": 2, "name": "{{ collection.title | escape }}", "item": "{{ shop.url }}{{ collection.url }}"}
+  {%- elsif template contains 'blog' -%}
+    ,{"@type": "ListItem", "position": 2, "name": "{{ blog.title | escape }}", "item": "{{ shop.url }}{{ blog.url }}"}
+  {%- elsif template contains 'article' -%}
+    ,{"@type": "ListItem", "position": 2, "name": "{{ blog.title | escape }}", "item": "{{ shop.url }}{{ blog.url }}"}
+    ,{"@type": "ListItem", "position": 3, "name": "{{ article.title | escape }}", "item": "{{ shop.url }}{{ article.url }}"}
+  {%- elsif template contains 'page' -%}
+    ,{"@type": "ListItem", "position": 2, "name": "{{ page.title | escape }}", "item": "{{ shop.url }}{{ page.url }}"}
+  {%- endif -%}
+{%- endcapture -%}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [{{ jsonld_items }}]
+}
+</script>
+
+{% stylesheet %}
+.breadcrumb {
+  padding: 12px 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.breadcrumb__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.breadcrumb__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.breadcrumb__link {
+  color: var(--color-primary, inherit);
+  text-decoration: none;
+}
+
+.breadcrumb__link:hover {
+  text-decoration: underline;
+}
+
+.breadcrumb__separator {
+  color: var(--color-foreground, inherit);
+  opacity: 0.5;
+  margin: 0 2px;
+}
+
+.breadcrumb__current {
+  color: var(--color-foreground, inherit);
+  font-weight: 500;
+}
+{% endstylesheet %}

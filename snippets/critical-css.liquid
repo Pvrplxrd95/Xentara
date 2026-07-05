@@ -1,0 +1,53 @@
+{%- doc -%}
+  Critical CSS Snippet
+
+  Contains above-the-fold critical CSS to be inlined in the <head>
+  for improved Largest Contentful Paint (LCP) and First Contentful Paint (FCP).
+
+  This snippet is rendered by stylesheets.liquid and injected inline.
+  Keep this file focused on above-the-fold styles only.
+{%- enddoc -%}
+
+<style>
+  /* ── XENTARA Critical Path Styles ── */
+  
+  /* Prevent CLS: reserve space for header */
+  #header-group {
+    position: relative;
+    z-index: 10;
+  }
+
+  /* Ensure main content has proper stacking */
+  .content-for-layout {
+    min-height: 40vh;
+  }
+
+  /* Improve text rendering during font load */
+  body {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Hidden until hydrated */
+  [data-render-later] {
+    visibility: hidden;
+  }
+
+  /* Quick above-fold section containment for performance */
+  .shopify-section:first-of-type {
+    contain: layout style;
+  }
+
+  /* Ensure hero/media sections don't collapse before CSS loads */
+  .hero__media,
+  .media-wrapper {
+    background-color: var(--color-placeholder, #f0f0f0);
+  }
+
+  /* Breadcrumb base style (prevents FOIT/FOUT) */
+  .breadcrumb {
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+</style>

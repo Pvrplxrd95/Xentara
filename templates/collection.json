@@ -16,7 +16,7 @@
           "type": "text",
           "name": "Title",
           "settings": {
-            "text": "<h2>{{ closest.collection.title }} for Your Battlestation</h2>",
+            "text": "<h1>{{ closest.collection.title }} for Your Battlestation</h1>",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",
