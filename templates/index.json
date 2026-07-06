@@ -93,9 +93,10 @@
       }
     },
     "email_signup_1": {
-      "type": "email-signup",
+      "type": "custom-liquid",
       "name": "Email Signup",
       "settings": {
+        "custom_liquid": "<div class=\"xentara-email-signup\" style=\"text-align: center; padding: 48px 24px; background: #0A0A0F; border-radius: 12px;\">\n  <h3 style=\"color: #FFFFFF; margin-bottom: 8px;\">Get 10% off your first order</h3>\n  <p style=\"color: #A0A0B0; margin-bottom: 24px;\">Join the XENTARA crew for exclusive drops and battlestation inspo.</p>\n  {% form 'customer' %}\n    <input type=\"hidden\" name=\"contact[tags]\" value=\"newsletter\">\n    <div style=\"display: flex; max-width: 400px; margin: 0 auto; gap: 8px;\">\n      <input type=\"email\" name=\"contact[email]\" placeholder=\"Enter your email\" required style=\"flex: 1; padding: 12px 16px; border-radius: 8px; border: none; background: #1A1A2E; color: #FFF;\">\n      <button type=\"submit\" style=\"padding: 12px 24px; background: #00D4FF; color: #0A0A0F; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;\">Subscribe</button>\n    </div>\n  {% endform %}\n</div>",
         "width": "fill",
         "max_width": "normal",
         "alignment": "center",
@@ -115,59 +116,7 @@
         "padding-inline-start": 24,
         "padding-inline-end": 24
       },
-      "blocks": {
-        "heading_1": {
-          "type": "_heading",
-          "settings": {
-            "text": "Get 10% off your first order",
-            "width": "100%",
-            "max_width": "normal",
-            "alignment": "center",
-            "type_preset": "h3",
-            "font": "var(--font-body--family)",
-            "font_size": "1.25rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "color": "var(--color-foreground-heading)"
-          }
-        },
-        "text_1": {
-          "type": "_text",
-          "settings": {
-            "text": "<p style=\"text-align: center; margin-top: 8px; color: #A0A0B0;\">Join the XENTARA crew for exclusive drops and battlestation inspo.</p>",
-            "width": "100%",
-            "max_width": "normal",
-            "alignment": "center",
-            "type_preset": "rte",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "color": "var(--color-foreground)"
-          }
-        },
-        "email_signup_1": {
-          "type": "_email-signup-submit-button",
-          "settings": {
-            "width": "100%",
-            "max_width": "normal",
-            "alignment": "center",
-            "type_preset": "rte",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "color": "var(--color-foreground)"
-          }
-        }
-      },
-      "block_order": ["heading_1", "text_1", "email_signup_1"]
+      "blocks": {}
     },
     "1781170736ff275e5d": {
       "type": "_blocks",
